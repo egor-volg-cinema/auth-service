@@ -42,7 +42,7 @@ export class gRPCMetricsInterceptor implements NestInterceptor {
 					this.counter.inc({
 						service: this.SERVICE_NAME,
 						method: handlerName,
-						status_code: 'OK'
+						status: 'OK'
 					})
 					endTimer()
 				},
@@ -51,7 +51,7 @@ export class gRPCMetricsInterceptor implements NestInterceptor {
 					this.counter.inc({
 						service: this.SERVICE_NAME,
 						method: handlerName,
-						status_code: 'ERROR'
+						status: 'ERROR'
 					})
 					endTimer()
 				}

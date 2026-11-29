@@ -12,7 +12,8 @@ import { gRPCMetricsInterceptor } from './grpc-metrics.interceptor'
 	imports: [
 		PrometheusModule.register({
 			path: '/metrics',
-			defaultMetrics: { enabled: true }
+			defaultMetrics: { enabled: true },
+			defaultLabels: { service: 'auth' }
 		})
 	],
 	providers: [
@@ -24,7 +25,7 @@ import { gRPCMetricsInterceptor } from './grpc-metrics.interceptor'
 		makeCounterProvider({
 			name: 'grpc_requests_total',
 			help: 'Total number of gRPC requests',
-			labelNames: ['service', 'method', 'status_code']
+			labelNames: ['service', 'method', 'status']
 		}),
 		gRPCMetricsInterceptor,
 		{
