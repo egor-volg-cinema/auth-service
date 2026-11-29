@@ -12,7 +12,6 @@ import type {
 	TelegramVerifyRequest
 } from '@teacinema/contracts/gen/ts/auth'
 import { createHash, createHmac, randomBytes } from 'crypto'
-import { firstValueFrom } from 'rxjs'
 
 import { TelegramRepository } from './telegram.repository'
 

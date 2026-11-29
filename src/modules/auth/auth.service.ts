@@ -87,7 +87,7 @@ export class AuthService {
 			})
 
 		this.userClient.create({ id: account.id }).subscribe({
-			error: (err) => this.logger.error('user create failed', err)
+			error: err => this.logger.error('user create failed', err)
 		})
 
 		return this.tokenService.generateToken(account.id)

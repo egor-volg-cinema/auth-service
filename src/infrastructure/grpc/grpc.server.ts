@@ -5,8 +5,8 @@ import { MicroserviceOptions, Transport } from '@nestjs/microservices'
 import { grpcLoader, grpcPackages, grpcProtoPaths } from './grpc.options'
 
 export function createGrpcServer(app: INestApplication, config: ConfigService) {
-	const host = config.get('GRPC_HOST')
-	const port = config.get('GRPC_PORT')
+	const host = config.getOrThrow<string>('GRPC_HOST')
+	const port = config.getOrThrow<string>('GRPC_PORT')
 
 	const url = `${host}:${port}`
 
