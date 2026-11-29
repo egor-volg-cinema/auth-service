@@ -2,9 +2,11 @@ import { z } from 'zod'
 
 export const envSchema = z.object({
 	PORT: z.coerce.number().min(1).max(65535),
+	LOG_LVL: z.string().min(1),
 
 	JAEGER_URL: z.string().min(1),
 	JAEGER_PORT: z.string().min(1),
+
 	POSTGRES_URI: z
 		.string()
 		.startsWith('postgres://', 'Must be a valid PostgreSQL URI'),
