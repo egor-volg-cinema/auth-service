@@ -20,8 +20,8 @@ const modulesConfig = {
 	validate: validateEnv,
 	isGlobal: true,
 	envFilePath: [
-		`.env.${process.env.NODE_ENV}.local`,
-		`.env.${process.env.NODE_ENV}`,
+		`.env.${configService.get('NODE_ENV')}.local`,
+		`.env.${configService.get('NODE_ENV')}`,
 		'.env'
 	]
 }
