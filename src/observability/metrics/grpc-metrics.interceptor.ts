@@ -25,11 +25,15 @@ export class gRPCMetricsInterceptor implements NestInterceptor {
 		context: ExecutionContext,
 		next: CallHandler<any>
 	): Observable<any> {
+		if (context.getType() !== 'rpc') {
+			return next.handle()
+		}
+
 		const handlerName = context.getHandler().name
 
 		const endTimer = this.histogram.startTimer({
 			service: this.SERVICE_NAME,
-			handler: handlerName
+			method: handlerName
 		})
 
 		return next.handle().pipe(
@@ -38,7 +42,7 @@ export class gRPCMetricsInterceptor implements NestInterceptor {
 					this.counter.inc({
 						service: this.SERVICE_NAME,
 						method: handlerName,
-						status: 'OK'
+						status_code: 'OK'
 					})
 					endTimer()
 				},
@@ -47,7 +51,7 @@ export class gRPCMetricsInterceptor implements NestInterceptor {
 					this.counter.inc({
 						service: this.SERVICE_NAME,
 						method: handlerName,
-						status: 'ERROR'
+						status_code: 'ERROR'
 					})
 					endTimer()
 				}
